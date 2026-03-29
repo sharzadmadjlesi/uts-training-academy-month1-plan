@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UTS Training Academy — Month 1 Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1F4E79;
+    --blue-mid: #2E75B6;
+    --blue-light: #D6E4F0;
+    --blue-pale: #EBF3FB;
+    --amber: #C55A11;
+    --amber-light: #FCE4D6;
+    --amber-pale: #FDF3E7;
+    --green: #375623;
+    --green-light: #E2EFDA;
+    --green-pale: #EEF7E8;
+    --purple: #5C3D8F;
+    --purple-light: #EAE4F7;
+    --coral: #C0392B;
+    --coral-light: #FAEAE8;
+    --gray-100: #F8F8F6;
+    --gray-200: #EEEDE8;
+    --gray-400: #B4B2A9;
+    --gray-600: #6B6A65;
+    --gray-900: #1A1A18;
+    --text: #1A1A18;
+    --text-muted: #6B6A65;
+    --border: #E2E0D8;
+    --white: #FFFFFF;
+    --radius: 10px;
+    --radius-lg: 14px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--gray-100);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--blue);
+    padding: 40px 48px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 200px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+  }
+  .header-inner { position: relative; z-index: 1; }
+  .header-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 10px;
+  }
+  .header-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+  .header-sub {
+    font-size: 15px;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 28px;
+  }
+  .header-team {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .team-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+  .team-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .team-pill span { font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.85); }
+  .team-pill small { font-size: 11px; color: rgba(255,255,255,0.45); }
+
+  /* ── LEGEND ── */
+  .legend-bar {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 48px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .legend-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-right: 6px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+  }
+  .b-edu    { background: var(--blue-light);   color: var(--blue);   }
+  .b-promo  { background: var(--amber-light);  color: var(--amber);  }
+  .b-session{ background: var(--green-light);  color: var(--green);  }
+  .b-engage { background: var(--purple-light); color: var(--purple); }
+  .b-personal{ background: var(--coral-light); color: var(--coral);  }
+
+  /* ── TABS ── */
+  .tabs-bar {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 0 48px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .tab-btn {
+    padding: 14px 22px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    border: none;
+    background: none;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all .2s;
+    white-space: nowrap;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active { color: var(--blue); border-bottom-color: var(--blue); font-weight: 600; }
+
+  /* ── MAIN CONTENT ── */
+  .main { padding: 32px 48px 60px; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* Goal box */
+  .goal-box {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 18px 22px;
+    margin-bottom: 24px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .goal-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .goal-text strong { font-size: 14px; font-weight: 600; color: var(--text); display: block; margin-bottom: 3px; }
+  .goal-text p { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+  /* Day card */
+  .day-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+  .day-head {
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .day-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .day-date {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+
+  .task-row {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    border-bottom: 1px solid var(--border);
+  }
+  .task-row:last-child { border-bottom: none; }
+
+  .task-who {
+    padding: 12px 16px;
+    border-right: 1px solid var(--border);
+    background: var(--gray-100);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 2px;
+  }
+  .who-name {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .who-s { color: var(--blue); }
+  .who-a { color: var(--amber); }
+  .who-m { color: var(--green); }
+  .who-c { color: var(--purple); }
+  .who-platform {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+  }
+
+  .task-content { padding: 12px 18px; }
+  .task-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.45;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .task-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    padding-left: 2px;
+    border-left: 2px solid var(--border);
+    padding-left: 8px;
+    margin-top: 6px;
+  }
+
+  /* Webinar banner */
+  .webinar-banner {
+    background: var(--green);
+    border-radius: var(--radius-lg);
+    padding: 18px 22px;
+    margin-bottom: 16px;
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .wb-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    padding-top: 2px;
+  }
+  .wb-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+  .wb-detail {
+    font-size: 12px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.5;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .header { padding: 28px 24px; }
+    .header-title { font-size: 26px; }
+    .legend-bar, .tabs-bar, .main { padding-left: 20px; padding-right: 20px; }
+    .task-row { grid-template-columns: 120px 1fr; }
+    .webinar-banner { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .task-row { grid-template-columns: 1fr; }
+    .task-who { border-right: none; border-bottom: 1px solid var(--border); flex-direction: row; align-items: center; gap: 8px; }
+  }
+
+  /* print */
+  @media print {
+    .tabs-bar { display: none; }
+    .section { display: block !important; page-break-before: always; }
+    .section:first-of-type { page-break-before: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div class="header-eyebrow">UTS Training Academy · teachaitools.com</div>
+    <div class="header-title">Month 1 Marketing Plan<br>30 March – 26 April 2025</div>
+    <div class="header-sub">Group A focus · LinkedIn + Instagram · 2 webinars · Week by week</div>
+    <div class="header-team">
+      <div class="team-pill">
+        <div class="team-dot" style="background:#5B9BD5"></div>
+        <span>Dr. Sharzad</span>
+        <small>CEO · Public face · Closer</small>
+      </div>
+      <div class="team-pill">
+        <div class="team-dot" style="background:#ED7D31"></div>
+        <span>Dr. Anand</span>
+        <small>Teaching voice · Webinar host</small>
+      </div>
+      <div class="team-pill">
+        <div class="team-dot" style="background:#70AD47"></div>
+        <span>Mehran</span>
+        <small>Video · Tech · Production</small>
+      </div>
+      <div class="team-pill">
+        <div class="team-dot" style="background:#9E7FC3"></div>
+        <span>Sharzad (Company page)</span>
+        <small>Promotion · Announcements</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LEGEND -->
+<div class="legend-bar">
+  <span class="legend-label">Post types</span>
+  <span class="badge b-edu">Educational — AI tips &amp; knowledge</span>
+  <span class="badge b-promo">Promotion — course, webinar, offer</span>
+  <span class="badge b-session">Session intro — training invite</span>
+  <span class="badge b-engage">Engagement — question, poll</span>
+  <span class="badge b-personal">Personal — story, reflection</span>
+</div>
+
+<!-- TABS -->
+<div class="tabs-bar">
+  <button class="tab-btn active" onclick="show('w1',this)">Week 1 · 30 Mar – 5 Apr</button>
+  <button class="tab-btn" onclick="show('w2',this)">Week 2 · 6 – 12 Apr</button>
+  <button class="tab-btn" onclick="show('w3',this)">Week 3 · 13 – 19 Apr</button>
+  <button class="tab-btn" onclick="show('w4',this)">Week 4 · 20 – 26 Apr</button>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<!-- ── WEEK 1 ── -->
+<div id="w1" class="section active">
+  <div class="goal-box">
+    <div class="goal-icon" style="background:var(--blue-pale)">🚀</div>
+    <div class="goal-text">
+      <strong>Week 1 goal — 30 March to 5 April</strong>
+      <p>Launch presence on LinkedIn and Instagram. Set up all systems. No webinar this week. Focus on visibility, first impressions, and foundation.</p>
+    </div>
+  </div>
+
+  <!-- Monday -->
+  <div class="day-card">
+    <div class="day-head">
+      <span class="day-name">Monday</span>
+      <span class="day-date">31 March</span>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-a">Dr. Anand</span><span class="who-platform">LinkedIn + Instagram</span></div>
+      <div class="task-content">
+        <div class="task-title"><span class="badge b-edu">Educational</span>LinkedIn Post — "Do you know the difference between using AI and wasting time on AI?"</div>
+        <div class="task-note">Format: text + 1 image. Tone: teaching, accessible. 3 clear bullet points. Aimed at micro business owners with no AI experience. End with a question to drive comments.</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-a">Dr. Anand</span><span class="who-platform">Instagram</span></div>
+      <div class="task-content">
+        <div class="task-title"><span class="badge b-edu">Educational</span>Instagram Carousel — same topic as LinkedIn post, 5 slides, Mehran designs in Canva using UTS template</div>
+        <div class="task-note">Slide 1: hook question. Slides 2–4: the 3 key differences. Slide 5: "Follow us for weekly AI tips for your business."</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-s">Dr. Sharzad</span><span class="who-platform">LinkedIn</span></div>
+      <div class="task-content">
+        <div class="task-title">Repost Anand's LinkedIn post — add 1 sentence with a business owner angle</div>
+        <div class="task-note">Example: "This is exactly what I hear from every small business owner I speak to."</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-m">Mehran</span><span class="who-platform">LinkedIn</span></div>
+      <div class="task-content">
+        <div class="task-title">Repost Anand's LinkedIn post — add 1 sentence with a tools angle</div>
+        <div class="task-note">Example: "The tools exist. Most people just don't know where to start."</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tuesday -->
+  <div class="day-card">
+    <div class="day-head">
+      <span class="day-name">Tuesday</span>
+      <span class="day-date">1 April</span>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-m">Mehran</span><span class="who-platform">YouTube (record only)</span></div>
+      <div class="task-content">
+        <div class="task-title">Record YouTube main video — "3 AI tools every small business owner should start with today" — 5–7 minutes</div>
+        <div class="task-note">Dr. Sharzad appears in opening 30 seconds to introduce the topic and invite people to the upcoming webinar. Mehran records and edits. Do not publish yet — goes live Friday.</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-a">Dr. Anand</span><span class="who-platform">Internal</span></div>
+      <div class="task-content">
+        <div class="task-title">Review video for accuracy and educational quality before it is published</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wednesday -->
+  <div class="day-card">
+    <div class="day-head">
+      <span class="day-name">Wednesday</span>
+      <span class="day-date">2 April</span>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-c">Sharzad (Company page)</span><span class="who-platform">LinkedIn + Instagram</span></div>
+      <div class="task-content">
+        <div class="task-title"><span class="badge b-promo">Promotion</span>LinkedIn Post — "Introducing UTS Training Academy — AI training built for UK small business owners. No jargon. No tech background needed."</div>
+        <div class="task-note">Branded image + short clear description of who we are and what we offer. Include link to teachaitools.com. This is the company's first public post — make it look polished.</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-c">Sharzad (Company page)</span><span class="who-platform">Instagram</span></div>
+      <div class="task-content">
+        <div class="task-title"><span class="badge b-promo">Promotion</span>Instagram Post — same branded image, shorter caption. Post to Instagram Stories with link sticker pointing to teachaitools.com</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-s">Dr. Sharzad</span><span class="who-platform">LinkedIn</span></div>
+      <div class="task-content">
+        <div class="task-title">Repost company page on personal LinkedIn — add: "This is what we built and why."</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-a">Dr. Anand</span><span class="who-platform">LinkedIn</span></div>
+      <div class="task-content">
+        <div class="task-title">Repost company page — add 1 sentence with a learning angle</div>
+        <div class="task-note">Example: "Practical, jargon-free AI training is exactly what professionals need right now."</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-m">Mehran</span><span class="who-platform">LinkedIn + Instagram</span></div>
+      <div class="task-content">
+        <div class="task-title">Repost company page — LinkedIn. Share company Instagram post to his own Instagram Stories.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thursday -->
+  <div class="day-card">
+    <div class="day-head">
+      <span class="day-name">Thursday</span>
+      <span class="day-date">3 April</span>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-m">Mehran</span><span class="who-platform">LinkedIn + Instagram Reel</span></div>
+      <div class="task-content">
+        <div class="task-title"><span class="badge b-edu">Educational</span>LinkedIn Video Post — "Watch ChatGPT write a full week of Instagram captions in 60 seconds" — 45–60 seconds</div>
+        <div class="task-note">Same video posted as Instagram Reel on the same day. Add subtitles to both. Hook caption: "You're spending hours on this every week." Very specific, visual, instantly relevant to Group A.</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-s">Dr. Sharzad</span><span class="who-platform">LinkedIn + Instagram</span></div>
+      <div class="task-content">
+        <div class="task-title">Repost Mehran's LinkedIn video. Share Mehran's Instagram Reel to her Instagram Stories.</div>
+        <div class="task-note">Add: "This is exactly what our clients learn in Session 1."</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-a">Dr. Anand</span><span class="who-platform">LinkedIn</span></div>
+      <div class="task-content">
+        <div class="task-title">Repost Mehran's LinkedIn video — add 1 sentence with a learning angle</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Friday -->
+  <div class="day-card">
+    <div class="day-head">
+      <span class="day-name">Friday</span>
+      <span class="day-date">4 April</span>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-s">Dr. Sharzad</span><span class="who-platform">LinkedIn</span></div>
+      <div class="task-content">
+        <div class="task-title"><span class="badge b-session">Session intro</span>LinkedIn Post — "We're running our first free webinar on 12 April — AI basics for UK small business owners. Here's what you'll walk away with."</div>
+        <div class="task-note">Short personal text. List 3 specific takeaways. End with registration link. Warm, personal invitation — not a hard sell. This is the first time the webinar is announced publicly.</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-s">Dr. Sharzad</span><span class="who-platform">Instagram Stories</span></div>
+      <div class="task-content">
+        <div class="task-title"><span class="badge b-session">Session intro</span>Instagram Story — same message, link sticker pointing to webinar registration page</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-m">Mehran</span><span class="who-platform">YouTube + Instagram</span></div>
+      <div class="task-content">
+        <div class="task-title">Upload YouTube main video (recorded Tuesday). Cut 2 Shorts from it and post both as Instagram Reels.</div>
+        <div class="task-note">Short 1: "Tool 1 — ChatGPT for writing." Short 2: "Tool 2 — Canva AI for design." Each with a hook caption for Instagram. Add relevant hashtags: #AIforBusiness #UKSmallBusiness #AItools.</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-m">Mehran</span><span class="who-platform">LinkedIn</span></div>
+      <div class="task-content">
+        <div class="task-title">Repost Sharzad's session intro post — add: "If you've been wondering where to start with AI, this is it."</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-a">Dr. Anand</span><span class="who-platform">LinkedIn</span></div>
+      <div class="task-content">
+        <div class="task-title">Repost Sharzad's session intro post — add: "I'll be teaching this session — come with your questions."</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-s">Dr. Sharzad</span><span class="who-platform">LinkedIn DMs</span></div>
+      <div class="task-content">
+        <div class="task-title">Send 10 personal LinkedIn DMs to existing connections who are micro business owners — invite them to the webinar personally</div>
+        <div class="task-note">Keep it short and human. Not a copy-paste blast. Reference something specific about them if possible.</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-s">Dr. Sharzad</span><span class="who-platform">Direct outreach</span></div>
+      <div class="task-content">
+        <div class="task-title">Contact 5 potential ambassadors personally — introduce the programme and the commission structure</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Weekend -->
+  <div class="day-card">
+    <div class="day-head">
+      <span class="day-name">Weekend</span>
+      <span class="day-date">5–6 April</span>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-m">Mehran</span><span class="who-platform">Setup</span></div>
+      <div class="task-content">
+        <div class="task-title">Set up: Instagram business account · Mailchimp email list · Webinar registration page (Eventbrite or Zoom) · Google Analytics on website · UTS Canva brand template for carousels</div>
+        <div class="task-note">All systems must be live before Week 2 begins. Test the registration flow end to end.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── WEEK 2 ── -->
+<div id="w2" class="section">
+  <div class="goal-box">
+    <div class="goal-icon" style="background:var(--green-pale)">📣</div>
+    <div class="goal-text">
+      <strong>Week 2 goal — 6 to 12 April</strong>
+      <p>First webinar on Saturday 12 April. Drive registrations all week. Keep content rhythm going. Every post this week should mention the webinar.</p>
+    </div>
+  </div>
+
+  <!-- Monday -->
+  <div class="day-card">
+    <div class="day-head"><span class="day-name">Monday</span><span class="day-date">7 April</span></div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-a">Dr. Anand</span><span class="who-platform">LinkedIn</span></div>
+      <div class="task-content">
+        <div class="task-title"><span class="badge b-edu">Educational</span>LinkedIn Post — "Do you know the difference between a prompt and a workflow? Most small business owners confuse them."</div>
+        <div class="task-note">Short teaching post. 3 bullet points. End with: "We cover this in Saturday's free webinar — link in comments." This is educational AND drives webinar registrations in the same post.</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-a">Dr. Anand</span><span class="who-platform">Instagram</span></div>
+      <div class="task-content">
+        <div class="task-title"><span class="badge b-edu">Educational</span>Instagram Carousel — Mehran designs 5-slide version of the same post content in Canva</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-s">Dr. Sharzad</span><span class="who-platform">LinkedIn</span></div>
+      <div class="task-content">
+        <div class="task-title">Repost Anand — add: "This is why so many people try AI once and give up. Saturday's webinar fixes this."</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-m">Mehran</span><span class="who-platform">LinkedIn</span></div>
+      <div class="task-content">
+        <div class="task-title">Repost Anand — add: "The right tools + the right structure = real results."</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tuesday -->
+  <div class="day-card">
+    <div class="day-head"><span class="day-name">Tuesday</span><span class="day-date">8 April</span></div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-m">Mehran</span><span class="who-platform">YouTube (record only)</span></div>
+      <div class="task-content">
+        <div class="task-title">Record YouTube main video — "How to write better prompts — 5 examples for small business owners" — 5–7 minutes</div>
+        <div class="task-note">Dr. Sharzad opens: "This Saturday we're running a free webinar — here's a preview of what we teach." Mehran edits. Publish Friday.</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-a">Dr. Anand</span><span class="who-platform">Internal</span></div>
+      <div class="task-content">
+        <div class="task-title">Review video content. Prepare webinar teaching slides and structure — 40 minutes of content.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wednesday -->
+  <div class="day-card">
+    <div class="day-head"><span class="day-name">Wednesday</span><span class="day-date">9 April</span></div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-c">Sharzad (Company page)</span><span class="who-platform">LinkedIn + Instagram</span></div>
+      <div class="task-content">
+        <div class="task-title"><span class="badge b-promo">Promotion</span>LinkedIn Post — Webinar registration reminder. "Free webinar this Saturday 12 April — AI basics for UK small business owners. 40 minutes. Live Q&amp;A. Free. Register now."</div>
+        <div class="task-note">Registration link in the post. Branded image with date and topic clearly visible. Direct and simple — this is a pure promotional post.</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-c">Sharzad (Company page)</span><span class="who-platform">Instagram</span></div>
+      <div class="task-content">
+        <div class="task-title"><span class="badge b-promo">Promotion</span>Instagram Post — same branded image. Instagram Story with countdown sticker to Saturday webinar.</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-s">Dr. Sharzad</span><span class="who-platform">LinkedIn + Instagram</span></div>
+      <div class="task-content">
+        <div class="task-title">Repost company page on LinkedIn. Share company Instagram Story to her own Stories.</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-a">Dr. Anand</span><span class="who-platform">LinkedIn</span></div>
+      <div class="task-content">
+        <div class="task-title">Repost company page — add: "I'm hosting this — bring your questions about AI for your business."</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-m">Mehran</span><span class="who-platform">LinkedIn + Instagram</span></div>
+      <div class="task-content">
+        <div class="task-title">Repost company page on LinkedIn. Share to Instagram Stories.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thursday -->
+  <div class="day-card">
+    <div class="day-head"><span class="day-name">Thursday</span><span class="day-date">10 April</span></div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-m">Mehran</span><span class="who-platform">LinkedIn + Instagram Reel</span></div>
+      <div class="task-content">
+        <div class="task-title"><span class="badge b-edu">Educational</span>LinkedIn Video Post — "3 prompts a small business owner can use right now to save 2 hours this week" — 45–60 seconds</div>
+        <div class="task-note">Pick one specific business type (beautician, bookkeeper, or designer) and make it very concrete. Same video posted as Instagram Reel with subtitles and a strong hook caption.</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-s">Dr. Sharzad</span><span class="who-platform">LinkedIn + Instagram</span></div>
+      <div class="task-content">
+        <div class="task-title">Repost Mehran's LinkedIn video. Share Mehran's Instagram Reel to her Stories.</div>
+        <div class="task-note">Add: "Saturday's webinar teaches you exactly this — and more. Still free spaces."</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-a">Dr. Anand</span><span class="who-platform">LinkedIn</span></div>
+      <div class="task-content">
+        <div class="task-title">Repost Mehran's video — add a learning angle in 1 sentence</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Friday -->
+  <div class="day-card">
+    <div class="day-head"><span class="day-name">Friday</span><span class="day-date">11 April</span></div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-s">Dr. Sharzad</span><span class="who-platform">LinkedIn</span></div>
+      <div class="task-content">
+        <div class="task-title"><span class="badge b-personal">Personal</span>LinkedIn Post — "Tomorrow we run our first ever UTS Training webinar. Here's why I built this."</div>
+        <div class="task-note">Short personal story — 3–5 sentences. Why UTS Training exists. Who it is for. End with registration link. This is the most human post of the week — honest and direct. No marketing language.</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-s">Dr. Sharzad</span><span class="who-platform">Instagram Stories</span></div>
+      <div class="task-content">
+        <div class="task-title"><span class="badge b-personal">Personal</span>Instagram Story — "Tomorrow. First webinar. Are you coming?" — countdown sticker + registration link sticker</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-m">Mehran</span><span class="who-platform">YouTube + Instagram</span></div>
+      <div class="task-content">
+        <div class="task-title">Upload YouTube main video (recorded Tuesday). Cut 2 Shorts → post as 2 Instagram Reels scheduled for Saturday morning.</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-s">Dr. Sharzad</span><span class="who-platform">LinkedIn DMs + Direct</span></div>
+      <div class="task-content">
+        <div class="task-title">Send 10 personal LinkedIn DMs — final personal invitation to webinar. Send 5 follow-up messages to ambassador candidates from Week 1.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="webinar-banner">
+    <div class="wb-label">Webinar 1 · Sat 12 Apr</div>
+    <div>
+      <div class="wb-title">AI basics for micro business owners — save 5 hours a week without any tech skills</div>
+      <div class="wb-detail">Host: Dr. Anand (40 min teaching + 10 min Q&amp;A) · Sharzad opens and closes (5 min each) · Mehran manages Zoom, records full session, monitors chat<br>After webinar: Mehran cuts 3 clips of 30–60 sec each → use as LinkedIn + Instagram content in Weeks 3 and 4. Sharzad emails all attendees within 24 hours.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── WEEK 3 ── -->
+<div id="w3" class="section">
+  <div class="goal-box">
+    <div class="goal-icon" style="background:var(--amber-pale)">💬</div>
+    <div class="goal-text">
+      <strong>Week 3 goal — 13 to 19 April</strong>
+      <p>Post-webinar follow-up and conversion. Use webinar clips as content. Build trust with people who attended but have not yet booked. Open first course sales.</p>
+    </div>
+  </div>
+
+  <!-- Monday -->
+  <div class="day-card">
+    <div class="day-head"><span class="day-name">Monday</span><span class="day-date">14 April</span></div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-a">Dr. Anand</span><span class="who-platform">LinkedIn</span></div>
+      <div class="task-content">
+        <div class="task-title"><span class="badge b-edu">Educational</span>LinkedIn Post — "Do you know the difference between AI tools that save you time and ones that waste it?"</div>
+        <div class="task-note">Teaching post building on webinar content. End with: "We covered 3 of these on Saturday — next webinar is 26 April." This reinforces what attendees learned and invites new people to the next one.</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-a">Dr. Anand</span><span class="who-platform">Instagram</span></div>
+      <div class="task-content">
+        <div class="task-title"><span class="badge b-edu">Educational</span>Instagram Carousel — Mehran designs 5-slide version of same topic in Canva</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-s">Dr. Sharzad</span><span class="who-platform">LinkedIn</span></div>
+      <div class="task-content">
+        <div class="task-title">Repost Anand — add: "This came up in Saturday's webinar — great question from our attendees."</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-m">Mehran</span><span class="who-platform">LinkedIn + Instagram</span></div>
+      <div class="task-content">
+        <div class="task-title">Repost Anand on LinkedIn. Post first webinar clip (30–60 sec) as Instagram Reel — the best or most useful moment from Webinar 1.</div>
+        <div class="task-note">Caption: "Missed our webinar on Saturday? Here's the most important thing we covered." Tag @uts_training in the Reel.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tuesday -->
+  <div class="day-card">
+    <div class="day-head"><span class="day-name">Tuesday</span><span class="day-date">15 April</span></div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-m">Mehran</span><span class="who-platform">YouTube (record only)</span></div>
+      <div class="task-content">
+        <div class="task-title">Record YouTube main video — "What happened when I used AI for my business admin for one week — a real example" — 5–7 minutes</div>
+        <div class="task-note">Practical, story-based. Show a realistic before/after of a micro business task. Dr. Sharzad opens with the hook. Publish Friday.</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-s">Dr. Sharzad</span><span class="who-platform">Email</span></div>
+      <div class="task-content">
+        <div class="task-title">Send follow-up email to all Webinar 1 attendees — thank them, share the recording link, offer 20% discount on first course booking this week only</div>
+        <div class="task-note">Keep it short — 5–7 sentences. The offer deadline creates urgency without being aggressive. Include a direct booking link.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wednesday -->
+  <div class="day-card">
+    <div class="day-head"><span class="day-name">Wednesday</span><span class="day-date">16 April</span></div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-c">Sharzad (Company page)</span><span class="who-platform">LinkedIn</span></div>
+      <div class="task-content">
+        <div class="task-title"><span class="badge b-engage">Engagement</span>LinkedIn Post — "We asked our webinar attendees: what's the biggest thing stopping you from using AI? Here are the top 3 answers."</div>
+        <div class="task-note">Use real answers from the webinar chat. This builds trust and shows you listen. End with: "Does any of these sound familiar?" — invite comments. This is the most shareable type of post.</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-c">Sharzad (Company page)</span><span class="who-platform">Instagram</span></div>
+      <div class="task-content">
+        <div class="task-title"><span class="badge b-engage">Engagement</span>Instagram Poll Story — "What's stopping you from using AI in your business?" — two options: "Too complicated" / "Don't know where to start"</div>
+        <div class="task-note">Share poll results the next day in another Story. This creates a two-day engagement loop.</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-s">Dr. Sharzad</span><span class="who-platform">LinkedIn + Instagram</span></div>
+      <div class="task-content">
+        <div class="task-title">Repost company page on LinkedIn. Share company Instagram poll Story to her own Stories.</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-a">Dr. Anand</span><span class="who-platform">LinkedIn</span></div>
+      <div class="task-content">
+        <div class="task-title">Repost company page — add: "These are the exact barriers our training is designed to remove."</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-m">Mehran</span><span class="who-platform">LinkedIn + Instagram</span></div>
+      <div class="task-content">
+        <div class="task-title">Repost company page on LinkedIn. Post second webinar clip as Instagram Reel — different moment from Webinar 1.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thursday -->
+  <div class="day-card">
+    <div class="day-head"><span class="day-name">Thursday</span><span class="day-date">17 April</span></div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-m">Mehran</span><span class="who-platform">LinkedIn + Instagram Reel</span></div>
+      <div class="task-content">
+        <div class="task-title"><span class="badge b-edu">Educational</span>LinkedIn Video Post — "How to use ChatGPT to reply to customer enquiries in 30 seconds" — 45–60 seconds</div>
+        <div class="task-note">Very specific and practical. Same video as Instagram Reel. Caption: "You're spending 20 minutes writing what AI can write in 30 seconds." Highly relevant to all Group A types.</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-s">Dr. Sharzad</span><span class="who-platform">LinkedIn + Instagram</span></div>
+      <div class="task-content">
+        <div class="task-title">Repost Mehran's video on LinkedIn. Share to Instagram Stories.</div>
+        <div class="task-note">Add: "We cover this in our short course — 3 sessions, online, flexible timing."</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-a">Dr. Anand</span><span class="who-platform">LinkedIn</span></div>
+      <div class="task-content">
+        <div class="task-title">Repost Mehran's video — add a learning angle in 1 sentence</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Friday -->
+  <div class="day-card">
+    <div class="day-head"><span class="day-name">Friday</span><span class="day-date">18 April</span></div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-s">Dr. Sharzad</span><span class="who-platform">LinkedIn</span></div>
+      <div class="task-content">
+        <div class="task-title"><span class="badge b-session">Session intro</span>LinkedIn Post — "Our AI for Marketing short course is now open. 3 sessions. 1.5 hours each. Online. Here's exactly what you get."</div>
+        <div class="task-note">List the 3 sessions and what each covers. Include price (£347). Include a direct booking link or discovery call invite. Clear and confident — no apology for the price. First public course offer.</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-s">Dr. Sharzad</span><span class="who-platform">Instagram Stories</span></div>
+      <div class="task-content">
+        <div class="task-title"><span class="badge b-session">Session intro</span>Instagram Story — "New course open. AI for your business marketing. 3 sessions. Link in bio."</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-m">Mehran</span><span class="who-platform">YouTube + Instagram</span></div>
+      <div class="task-content">
+        <div class="task-title">Upload YouTube video (recorded Tuesday) + cut 2 Shorts → post as 2 Instagram Reels. Post third webinar clip to Instagram Reel.</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-s">Dr. Sharzad</span><span class="who-platform">LinkedIn DMs + Email</span></div>
+      <div class="task-content">
+        <div class="task-title">Send 10 personal LinkedIn DMs. Follow up with anyone who replied to Tuesday's post-webinar email but did not book yet.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── WEEK 4 ── -->
+<div id="w4" class="section">
+  <div class="goal-box">
+    <div class="goal-icon" style="background:var(--purple-light)">🎯</div>
+    <div class="goal-text">
+      <strong>Week 4 goal — 20 to 26 April</strong>
+      <p>Second webinar on Saturday 26 April. Drive registrations. Collect first testimonials. Close month with a personal reflection post that builds long-term trust.</p>
+    </div>
+  </div>
+
+  <!-- Monday -->
+  <div class="day-card">
+    <div class="day-head"><span class="day-name">Monday</span><span class="day-date">21 April</span></div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-a">Dr. Anand</span><span class="who-platform">LinkedIn</span></div>
+      <div class="task-content">
+        <div class="task-title"><span class="badge b-edu">Educational</span>LinkedIn Post — "Do you know the difference between using AI fast and using AI well? One saves you an hour. The other changes how you work."</div>
+        <div class="task-note">Teaching post with a clear practical message. End with next webinar invite.</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-a">Dr. Anand</span><span class="who-platform">Instagram</span></div>
+      <div class="task-content">
+        <div class="task-title"><span class="badge b-edu">Educational</span>Instagram Carousel — Mehran designs 5-slide version in Canva</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-s">Dr. Sharzad</span><span class="who-platform">LinkedIn</span></div>
+      <div class="task-content">
+        <div class="task-title">Repost Anand. If first testimonial is available, add it here: "This is what our students tell us after Session 1."</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-m">Mehran</span><span class="who-platform">LinkedIn</span></div>
+      <div class="task-content">
+        <div class="task-title">Repost Anand — add 1 sentence tools angle</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tuesday -->
+  <div class="day-card">
+    <div class="day-head"><span class="day-name">Tuesday</span><span class="day-date">22 April</span></div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-m">Mehran</span><span class="who-platform">YouTube (record only)</span></div>
+      <div class="task-content">
+        <div class="task-title">Record YouTube main video — "AI for your business — a real before and after example" — 5–7 minutes</div>
+        <div class="task-note">Show a realistic before/after of a micro business task: writing emails, creating a social post, or preparing an invoice summary. Make it visual and specific.</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-s">Dr. Sharzad</span><span class="who-platform">Direct outreach</span></div>
+      <div class="task-content">
+        <div class="task-title">Contact all Month 1 clients and ask for a short written testimonial or a 30-second voice note — to be used in Week 4 posts and on the website</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wednesday -->
+  <div class="day-card">
+    <div class="day-head"><span class="day-name">Wednesday</span><span class="day-date">23 April</span></div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-c">Sharzad (Company page)</span><span class="who-platform">LinkedIn + Instagram</span></div>
+      <div class="task-content">
+        <div class="task-title"><span class="badge b-promo">Promotion</span>LinkedIn Post — Webinar 2 registration. "Join us Saturday 26 April — AI for your business marketing. Free. 40 minutes. Live. Register now."</div>
+        <div class="task-note">Same clear format as Week 2 webinar promotion. Date, topic, benefit, registration link.</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-c">Sharzad (Company page)</span><span class="who-platform">Instagram</span></div>
+      <div class="task-content">
+        <div class="task-title"><span class="badge b-promo">Promotion</span>Instagram Post + Stories — same promotion, countdown sticker, link in bio pointing to registration</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-s">Dr. Sharzad</span><span class="who-platform">LinkedIn + Instagram</span></div>
+      <div class="task-content">
+        <div class="task-title">Repost company page on LinkedIn. Share to Instagram Stories.</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-a">Dr. Anand</span><span class="who-platform">LinkedIn</span></div>
+      <div class="task-content">
+        <div class="task-title">Repost company page — add: "I'm hosting again — come with your marketing questions."</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-m">Mehran</span><span class="who-platform">LinkedIn + Instagram</span></div>
+      <div class="task-content">
+        <div class="task-title">Repost company page on LinkedIn. Share to Instagram Stories.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thursday -->
+  <div class="day-card">
+    <div class="day-head"><span class="day-name">Thursday</span><span class="day-date">24 April</span></div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-m">Mehran</span><span class="who-platform">LinkedIn + Instagram Reel</span></div>
+      <div class="task-content">
+        <div class="task-title"><span class="badge b-edu">Educational</span>LinkedIn Video Post — "How to use Canva AI to create a week of social content in 15 minutes" — 45–60 seconds</div>
+        <div class="task-note">Very specific and visual. Same video as Instagram Reel with subtitles. Perfect for Group A who run service businesses and manage their own social media.</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-s">Dr. Sharzad</span><span class="who-platform">LinkedIn + Instagram</span></div>
+      <div class="task-content">
+        <div class="task-title">Repost Mehran on LinkedIn. Share to Instagram Stories.</div>
+        <div class="task-note">Add: "This is one of the tools we teach in Saturday's free webinar."</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-a">Dr. Anand</span><span class="who-platform">LinkedIn</span></div>
+      <div class="task-content">
+        <div class="task-title">Repost Mehran — add 1 sentence learning angle</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Friday -->
+  <div class="day-card">
+    <div class="day-head"><span class="day-name">Friday</span><span class="day-date">25 April</span></div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-s">Dr. Sharzad</span><span class="who-platform">LinkedIn</span></div>
+      <div class="task-content">
+        <div class="task-title"><span class="badge b-personal">Personal</span>LinkedIn Post — "One month in. Here is what we have learned from our first clients."</div>
+        <div class="task-note">Short honest reflection. 2–3 real things you learned. Include first testimonial if available. End with tomorrow's webinar invite. This is the most powerful trust-building post of the entire month — honest, human, and grounded in real experience.</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-s">Dr. Sharzad</span><span class="who-platform">Instagram Stories</span></div>
+      <div class="task-content">
+        <div class="task-title"><span class="badge b-personal">Personal</span>Instagram Story — "Tomorrow — Webinar 2. AI for your business marketing. Come join us." — countdown sticker + registration link</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-m">Mehran</span><span class="who-platform">YouTube + Instagram + Email</span></div>
+      <div class="task-content">
+        <div class="task-title">Upload YouTube video + 2 Shorts → 2 Instagram Reels. Send bi-weekly email newsletter to full list with webinar reminder and course offer.</div>
+      </div>
+    </div>
+    <div class="task-row">
+      <div class="task-who"><span class="who-name who-s">Dr. Sharzad</span><span class="who-platform">LinkedIn DMs + Direct</span></div>
+      <div class="task-content">
+        <div class="task-title">Send 10 personal LinkedIn DMs — final webinar invite. Send 5 messages to new potential ambassadors this month.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="webinar-banner">
+    <div class="wb-label">Webinar 2 · Sat 26 Apr</div>
+    <div>
+      <div class="wb-title">AI for your business marketing — social posts, emails, and content in minutes</div>
+      <div class="wb-detail">Host: Dr. Anand (40 min teaching + 10 min Q&amp;A) · Sharzad opens and closes · Mehran manages tech and records full session<br>After: Mehran cuts 3 clips for Weeks 5–6. Sharzad emails all attendees within 24 hours with recording + course offer. Review Month 1 analytics with Mehran: which channel drove most registrations?</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
